@@ -1,52 +1,37 @@
 # Lettuche AI
 
-A premium black-and-purple AI assistant starter built with Next.js, the OpenAI Responses API, and optional Supabase authentication/chat history.
+A black-and-purple AI assistant built with Next.js and the OpenAI Responses API.
 
 ## What's included
 
 - Responsive chat interface with a mobile-first layout
 - Streaming AI responses through a server route
 - Guest chat (no account needed)
-- Optional email/password accounts with Supabase
-- Saved chat history for signed-in users
 - PWA manifest and app icon
-- SQL schema with row-level security policies
+
+The deployed app runs in guest mode and doesn’t save conversations. The original starter archive contains the optional Supabase account and chat-history example; it isn’t part of the deployed app.
 
 ## Requirements
 
 - Node.js 20.9 or newer
 - An OpenAI API key for real AI responses
-- A Supabase project for sign-up/login and cloud chat history (optional for guest-only testing)
 
 ## Run locally
 
-1. Extract this ZIP.
-2. Open a terminal in the `lettuche-ai` folder.
-3. Install dependencies:
+1. Open a terminal in the project folder and install dependencies:
 
    ```bash
    npm install
    ```
 
-4. Copy `.env.example` to `.env.local`.
-5. Add your OpenAI API key to `OPENAI_API_KEY`.
-6. Start the app:
+2. Create `.env.local` and set `OPENAI_API_KEY` for real chat responses.
+3. Start the app:
 
    ```bash
    npm run dev
    ```
 
-7. Open http://localhost:3000.
-
-## Enable accounts and saved conversations
-
-1. Create a project at https://supabase.com.
-2. In Project Settings / API, copy the Project URL and publishable (or anon) key into `.env.local`.
-3. Open the Supabase SQL Editor and run the contents of `supabase-schema.sql`.
-4. In Supabase Authentication settings, configure the allowed site URL and email confirmation settings.
-5. Restart the Next.js development server.
-
-If Supabase variables are not set, the chat still works as a guest once the OpenAI API key is configured; account features remain unavailable.
+4. Open http://localhost:3000.
 
 ## Configure the AI model
 
@@ -63,4 +48,3 @@ This is a first working starter, not a finished production service. Add server-s
 ## Helpful official docs
 
 - OpenAI Responses API streaming: https://developers.openai.com/api/docs/guides/streaming-responses
-- Supabase Next.js Auth: https://supabase.com/docs/guides/auth/quickstarts/nextjs
